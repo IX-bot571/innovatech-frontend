@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  frontend-standalone:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: innovatech_front_autonomo
+    ports:
+      - "80:8080" # Mapea el puerto 80 del host de Nobara al 8080 interno del contenedor
+    environment:
+      # Variables para que el cliente web busque las APIs en la máquina local/pública
+      - REACT_APP_API_VENTAS_URL=http://localhost:8081/api
+      - REACT_APP_API_DESPACHOS_URL=http://localhost:8082/api
